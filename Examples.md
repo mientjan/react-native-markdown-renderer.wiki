@@ -26,7 +26,7 @@ export default class Page extends PureComponent {
 }
 ```
 
-Customise Render Elements:
+### Customise Render Elements:
 ```js
 import react from 'react';
 import {View, PureComponent, Text} from 'react-native';
