@@ -1,7 +1,8 @@
-### Simple Example:
-```js
+## These examples are for v2.*
+### Default Implementation:
+```jsx
 import react from 'react';
-import {View, PureComponent} from 'react-native';
+import {PureComponent} from 'react-native';
 import Markdown from 'react-native-markdown-renderer';
 
 const copy = `# h1 Heading 8-)
@@ -26,11 +27,36 @@ export default class Page extends PureComponent {
 }
 ```
 
-### Customise Render Elements:
-```js
+### Markdown with custom styling:
+```jsx
 import react from 'react';
 import {View, PureComponent, Text} from 'react-native';
-import Markdown, { AstRenderer, defaultRenderFunctions, PluginContainer, blockPlugin} from 'react-native-markdown-renderer';
+import Markdown from 'react-native-markdown-renderer';
+import { StyleSheet } from 'react-native';
+
+const styles = StyleSheet.create({
+  heading: {},
+  heading1: {
+    fontSize: 32,
+    backgroundColor: '#000000',
+    color: '#FFFFFF',
+  },
+  heading2: {
+    fontSize: 24,
+  },
+  heading3: {
+    fontSize: 18,
+  },
+  heading4: {
+    fontSize: 16,
+  },
+  heading5: {
+    fontSize: 13,
+  },
+  heading6: {
+    fontSize: 11,
+  }
+});
 
 const copy = `# h1 Heading 8-)
 
@@ -42,22 +68,9 @@ const copy = `# h1 Heading 8-)
 `;
 
 export default class Page extends PureComponent {
-  constructor(){
-    this.renderer = new AstRenderer({
-      ...defaultRenderFunctions,
-      h1: (node, children, parents) => {
-        return <Text style={{backgroundColor: 'red'}}>{children}</Text>;
-      },
-      // added custom block element defined by plugin
-      block: (node, children, parents) => {
-        return <Text style={{backgroundColor: 'green'}}>{children}</Text>;
-      }
-    });
-  }
-
   render() {
     return (
-    	<Markdown renderer={this.renderer}>{copy}</Markdown>
+    	<Markdown style={styles}>{copy}</Markdown>
     );
   }
 }
