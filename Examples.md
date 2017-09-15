@@ -1,4 +1,7 @@
-## These examples are for v2.*
+**These examples are for v2.* **
+
+* (Default Implementations)[#default-implementation]
+
 ### Default Implementation:
 ```jsx
 import react from 'react';
