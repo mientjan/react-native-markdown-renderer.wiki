@@ -1,4 +1,4 @@
-**Examples**
-* [Basic Implementations](#basic-implementation)
-* [Simple Implementation with custom **Styles**](#simple-implementation-with-custom-styles)
-* [Simple Implementation with custom **Rules**](#simple-implementation-with-custom-rules)
+**Simple Examples**
+* [Basic](https://github.com/mientjan/react-native-markdown-renderer/wiki/Examples#basic-implementation)
+* [Custom **Styles**](https://github.com/mientjan/react-native-markdown-renderer/wiki/Examples#simple-implementation-with-custom-styles)
+* [Custom **Rules**](https://github.com/mientjan/react-native-markdown-renderer/wiki/Examples#simple-implementation-with-custom-rules)
