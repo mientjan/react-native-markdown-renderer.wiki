@@ -1,6 +1,6 @@
 **These examples are for v2.* **
 
-* (Default Implementations)[#default-implementation]
+* [Default Implementations](#default-implementation)
 
 ### Default Implementation:
 ```jsx
