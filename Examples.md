@@ -101,6 +101,7 @@ So to describe what i customized
  - header2 will always look like ```[ h2 Heading 8-)]```
  - header3 will always look like ```[ h3 Heading 8-)]```
  
+All rules can be found in [renderRules.js](https://github.com/mientjan/react-native-markdown-renderer/blob/master/lib/renderRules.js)
 
 ```jsx
 import react from 'react';
