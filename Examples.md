@@ -1,9 +1,12 @@
-**These examples are for v2.* **
+**These examples are for v2.***
 
-* [Default Implementations](#default-implementation)
+* [Basic Implementations](#basic-implementation)
+* [Simple Implementation with custom **Styles**](#simple-implementation-with-custom-styles)
+* [Simple Implementation with custom **Rules**](#simple-implementation-with-custom-rules)
 
-### Default Implementation:
-```jsx
+### Basic Implementation
+
+```js
 import react from 'react';
 import {PureComponent} from 'react-native';
 import Markdown from 'react-native-markdown-renderer';
@@ -30,7 +33,13 @@ export default class Page extends PureComponent {
 }
 ```
 
-### Markdown with custom styling:
+#### Simple Implementation with custom styles
+
+So to describe what i customized 
+ - Heading1 has a **fontSize** of 32, **backgroundColor** black and a **color** white. 
+ - all headers have a **border** at the bottom, of width 1 with a black color.
+ 
+
 ```jsx
 import react from 'react';
 import {View, PureComponent, Text} from 'react-native';
@@ -38,7 +47,10 @@ import Markdown from 'react-native-markdown-renderer';
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-  heading: {},
+  heading: {
+    borderBottomWidth: 1,
+    borderColor: '#000000',
+  },
   heading1: {
     fontSize: 32,
     backgroundColor: '#000000',
@@ -61,7 +73,10 @@ const styles = StyleSheet.create({
   }
 });
 
-const copy = `# h1 Heading 8-)
+const copy = `
+# h1 Heading 8-)
+## h2 Heading 8-)
+### h3 Heading 8-)
 
 | Option | Description |
 | ------ | ----------- |
@@ -74,6 +89,55 @@ export default class Page extends PureComponent {
   render() {
     return (
     	<Markdown style={styles}>{copy}</Markdown>
+    );
+  }
+}
+```
+
+### Simple Implementation with custom Rules
+
+So to describe what i customized 
+ - header1 will always look like ```[ h1 Heading 8-)]```
+ - header2 will always look like ```[ h2 Heading 8-)]```
+ - header3 will always look like ```[ h3 Heading 8-)]```
+ 
+
+```jsx
+import react from 'react';
+import {View, PureComponent, Text} from 'react-native';
+import Markdown, {getUniqueID} from 'react-native-markdown-renderer';
+
+const rules = {
+    h1: (node, children, parent, styles) =>
+      <Text key={getUniqueID()} style={[styles.heading, styles.heading1]}>
+        [{children}]
+      </Text>,
+    h2: (node, children, parent, styles) =>
+      <Text key={getUniqueID()} style={[styles.heading, styles.heading2]}>
+        [{children}]
+      </Text>,
+    h3: (node, children, parent, styles) =>
+      <Text key={getUniqueID()} style={[styles.heading, styles.heading3]}>
+        [{children}]
+      </Text>,
+});
+
+const copy = `
+# h1 Heading 8-)
+## h2 Heading 8-)
+### h3 Heading 8-)
+
+| Option | Description |
+| ------ | ----------- |
+| data   | path to data files to supply the data that will be passed into templates. |
+| engine | engine to be used for processing templates. Handlebars is the default. |
+| ext    | extension to be used for dest files. |
+`;
+
+export default class Page extends PureComponent {
+  render() {
+    return (
+    	<Markdown rules={rules}>{copy}</Markdown>
     );
   }
 }
