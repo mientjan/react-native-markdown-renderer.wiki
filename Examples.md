@@ -143,3 +143,10 @@ export default class Page extends PureComponent {
   }
 }
 ```
+
+### Running the Example App
+```cmd
+cd example/
+yarn
+yarn ios
+```
