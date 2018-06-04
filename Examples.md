@@ -156,7 +156,7 @@ yarn ios
 
 These are example codes i took from https://github.com/markdown-it/linkify-it
 
-```
+```jsx
 const md = Markdownit({
  typographer: true,
  linkify: true,
