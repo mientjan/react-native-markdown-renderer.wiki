@@ -163,7 +163,6 @@ const md = Markdownit({
 });
 
 md.linkify.tlds('.py', false);  // disables .py as top level domain
-md.linkify.tlds(require('tlds'))          // Reload with full tlds list
 md.linkify.tlds('onion', true)            // Add unofficial `.onion` domain
 md.linkify.add('git:', 'http:')           // Add `git:` protocol as "alias"
 md.linkify.add('ftp:', null)              // Disable `ftp:` ptotocol
