@@ -168,6 +168,7 @@ md.linkify.add('git:', 'http:')           // Add `git:` protocol as "alias"
 md.linkify.add('ftp:', null)              // Disable `ftp:` ptotocol
 md.linkify.set({ fuzzyIP: true });        // Enable IPs in fuzzy links (without schema)
 
+// add twitter mention handler see https://github.com/markdown-it/linkify-it#example-2-add-twitter-mentions-handler where this is from.
 md.linkify.add('@', {
   validate: function (text, pos, self) {
     var tail = text.slice(pos);
