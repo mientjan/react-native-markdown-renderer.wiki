@@ -154,18 +154,50 @@ yarn ios
 
 ### Enabling Linkify feature
 
+These are example codes i took from https://github.com/markdown-it/linkify-it
+
 ```
-const md = Markdownit({});
+const md = Markdownit({
+ typographer: true,
+ linkify: true,
+});
+
+md.linkify.tlds('.py', false);  // disables .py as top level domain
+md.linkify.tlds(require('tlds'))          // Reload with full tlds list
+md.linkify.tlds('onion', true)            // Add unofficial `.onion` domain
+md.linkify.add('git:', 'http:')           // Add `git:` protocol as "alias"
+md.linkify.add('ftp:', null)              // Disable `ftp:` ptotocol
+md.linkify.set({ fuzzyIP: true });        // Enable IPs in fuzzy links (without schema)
+
+linkify.add('@', {
+  validate: function (text, pos, self) {
+    var tail = text.slice(pos);
+
+    if (!self.re.twitter) {
+      self.re.twitter =  new RegExp(
+        '^([a-zA-Z0-9_]){1,15}(?!_)(?=$|' + self.re.src_ZPCc + ')'
+      );
+    }
+    if (self.re.twitter.test(tail)) {
+      // Linkifier allows punctuation chars before prefix,
+      // but we additionally disable `@` ("@@mention" is invalid)
+      if (pos >= 2 && tail[pos - 2] === '@') {
+        return false;
+      }
+      return tail.match(self.re.twitter)[0].length;
+    }
+    return 0;
+  },
+  normalize: function (match) {
+    match.url = 'https://twitter.com/' + match.url.replace(/^@/, '');
+  }
+});
 
 export default class Page extends PureComponent {
-  markdownit: MarkdownIt({
-    typographer: true,
-    linkify: true,
-  }),
 
   render() {
     return (
-    	<Markdown markdownit={this.markdownit} rules={rules}>{copy}</Markdown>
+    	<Markdown markdownit={md} rules={rules}>{copy}</Markdown>
     );
   }
 }
