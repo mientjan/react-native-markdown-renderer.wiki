@@ -3,6 +3,7 @@
 * [Basic Implementations](#basic-implementation)
 * [Simple Implementation with custom **Styles**](#simple-implementation-with-custom-styles)
 * [Simple Implementation with custom **Rules**](#simple-implementation-with-custom-rules)
+* [Enabling Linkify feature](#enabling-linkify-feature)
 
 ### Basic Implementation
 
@@ -149,4 +150,23 @@ export default class Page extends PureComponent {
 cd example/
 yarn
 yarn ios
+```
+
+### Enabling Linkify feature
+
+```
+const md = Markdownit({});
+
+export default class Page extends PureComponent {
+  markdownit: MarkdownIt({
+    typographer: true,
+    linkify: true,
+  }),
+
+  render() {
+    return (
+    	<Markdown markdownit={this.markdownit} rules={rules}>{copy}</Markdown>
+    );
+  }
+}
 ```
