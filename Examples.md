@@ -169,7 +169,7 @@ md.linkify.add('git:', 'http:')           // Add `git:` protocol as "alias"
 md.linkify.add('ftp:', null)              // Disable `ftp:` ptotocol
 md.linkify.set({ fuzzyIP: true });        // Enable IPs in fuzzy links (without schema)
 
-linkify.add('@', {
+md.linkify.add('@', {
   validate: function (text, pos, self) {
     var tail = text.slice(pos);
 
